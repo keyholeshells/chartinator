@@ -1,9 +1,9 @@
 {
  "id": "./",
- "name": "Chartinator",
- "short_name": "Chartinator",
- "description": "Turn lyrics into charts and play from them. Works with no internet.",
- "start_url": "./",
+ "name": "QLyrics and the Chartinator",
+ "short_name": "QLyrics",
+ "description": "Read your songs on the job and turn lyrics into charts. Works with no internet.",
+ "start_url": "./#qlyrics",
  "scope": "./",
  "display": "standalone",
  "orientation": "any",
@@ -29,8 +29,8 @@
  ],
  "shortcuts": [
   {
-   "name": "QLyrics",
-   "url": "./#qlyrics"
+   "name": "Chartinator",
+   "url": "./"
   }
  ]
 }
