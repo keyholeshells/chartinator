@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chartinator</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--felt:light-dark(#9c1427,#4a0a14);--lacq:#141011;--ivory:#fffdf6;--paper:light-dark(#fff,#1b1718);--ink:light-dark(#111,#f7f1e6);--soft:light-dark(#6a5f60,#b5a9a5);--line:light-dark(#ddd3cf,#443a3b);--hot:#ffe14d;--chord:light-dark(#9c1427,#ff9aa5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--felt);color:var(--ink);font:16px/1.45 "Work Sans",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+button,input,textarea,select{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 14px;border:0;border-radius:7px;background:#3a3132;color:var(--ivory);font-weight:500;cursor:pointer;touch-action:manipulation}
+button:hover{background:#544748}button:disabled{opacity:.4;cursor:default}
+button[aria-pressed=true]{background:var(--hot);color:#141011}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+#who{position:relative;margin-right:auto}#brand{background:none;color:inherit;padding:0;min-height:44px;font:inherit;display:flex;align-items:center;gap:8px}
+#apps{position:absolute;z-index:20;top:100%;left:0;background:var(--ivory);border-radius:9px;padding:6px;width:250px;box-shadow:0 10px 30px #000a}#apps a{display:block;padding:10px 12px;border-radius:6px;color:#141011;text-decoration:none;font-size:15px}#apps a:hover,#apps [aria-current]{background:var(--hot)}#apps b{display:block;font:400 19px/1.2 "Bowlby One",Impact,sans-serif}
+[data-app=read] .mk1,[data-app=read] #bar,[data-app=read] main,[data-app=read] #saved,body:not([data-app=read]) #reader{display:none!important}
+body[data-app=read]{height:100vh;height:100dvh;min-height:0;display:flex;flex-direction:column;overflow:hidden}[data-app=read] header{padding-block:2px}[data-app=read] h1{font-size:24px}
+#reader{flex:1;min-height:0;display:flex;flex-direction:column;background:var(--paper)}
+#qbar{background:var(--lacq);color:var(--ivory);display:flex;flex-wrap:wrap;gap:4px 14px;padding:4px max(10px,1.5vw) 0;align-items:end}
+#qtabs{display:flex;gap:4px;overflow-x:auto;flex:1 1 320px}#qtabs button{white-space:nowrap;border-radius:7px 7px 0 0;flex:none}#qtabs .tab{display:flex;flex:none}#qtabs .tab button:first-child{border-radius:7px 0 0 0;max-width:230px;overflow:hidden;text-overflow:ellipsis}#qtabs .tab button+button{border-radius:0 7px 0 0;padding:8px 12px}#qtabs [data-on] button{background:var(--hot);color:#141011}
+#qctl{display:flex;gap:4px;padding-bottom:4px;overflow-x:auto}#qctl button{flex:none;padding:8px 12px}
+#qhome{flex:1;min-height:0;display:flex;flex-direction:column;padding:16px max(16px,3vw) 0;max-width:1100px;width:100%;margin:auto}
+#qtop{display:flex;flex-wrap:wrap;gap:8px}#qfind{flex:1 1 280px;min-height:52px;font-size:20px;padding:8px 14px;border:2px solid var(--ink);border-radius:8px;background:transparent}#qtop select{min-height:52px;border:1px solid var(--line);border-radius:8px;background:var(--paper);padding:0 10px;font-size:16px;max-width:210px}
+#qaz{display:flex;gap:2px;overflow-x:auto;margin-top:10px}#qaz button{flex:1 0 auto;min-width:34px;padding:4px;background:transparent;color:var(--ink)}#qaz [aria-pressed=true]{background:var(--hot);color:#111}
+#qcount{margin:10px 0 6px;font-size:15px;color:var(--soft)}#qlist{flex:1;overflow-y:auto;list-style:none;margin:0;padding:0 0 40px}#qlist li{display:flex;align-items:center;border-top:1px solid var(--line);gap:10px}#qlist button{flex:1;text-align:left;background:transparent;color:var(--ink);border-radius:0;padding:10px 6px}#qlist button:hover{background:var(--hot);color:#111}#qlist b{font:700 20px/1.25 "Times New Roman",Times,serif;display:block}#qlist span{font-size:15px;opacity:.75}#qlist small{font-size:14px;color:var(--soft);flex:none}
+#qpanes{flex:1;min-height:0;position:relative;background:var(--paper)}#qhome:not([hidden])~#qpanes{display:none}
+.pane{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;outline:0;background:#fff;color:#111}.pane canvas,.pane img{display:block;margin:0 auto 8px}.pane .page{color-scheme:light;--ink:#111;--chord:#9c1427;--soft:#6a5f60;padding:18px max(18px,4vw) 60px;font:700 var(--fs)/1.5 "Times New Roman",Tinos,Times,serif;max-width:1000px;margin:auto}.pane .head{text-align:center;margin-bottom:1em}.head b{font-size:1.35em;display:block;line-height:1.15}.head span{display:block;font-size:.85em}.pane .empty{padding:40px 24px;text-align:center;color:inherit}
+.night .pane{background:#000;color:#eee}.night .pane canvas{filter:invert(1)}.night .page{color-scheme:dark;--ink:#f3eee6;--chord:#ffe14d;--soft:#b5a9a5;color:#f3eee6}
+.full header{display:none}
+#qsongs{flex:1;min-height:0;display:flex;flex-direction:column}#qsets{flex:1;overflow-y:auto;padding-bottom:50px}#qlist .plus{flex:none;padding:8px 12px;color:var(--soft);font-size:15px;border-radius:6px}#qlist small{min-width:58px;text-align:right}
+#qset{display:flex;gap:8px;align-items:center;background:#2a2223;color:var(--ivory);padding:4px max(10px,1.5vw)}#qset b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:0 1 auto}#qnext{margin-left:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:0 1 auto}#qend{flex:none}
+#qsets .row{align-items:center;margin-top:0}#qsets .row+.row,#qsets .sl+.row,#qsets .empty+.row{margin-top:16px}#qsn,#qsname{flex:1 1 200px;width:auto}#qsname{font:700 22px "Times New Roman",Times,serif}#qsadd{margin-top:10px}#qsr{list-style:none;margin:0;padding:0}#qsr button{width:100%;text-align:left;background:transparent;color:var(--ink);border-radius:0}#qsr button.first,#qsr button:hover{background:var(--hot);color:#111}
+.sl{list-style:none;margin:12px 0 0;padding:0}.sl li{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);background:var(--paper);padding:4px 0}.sl li>button:not(.save){background:transparent;color:var(--ink)}.sl li>button:not(.save):hover{background:var(--hot);color:#111}.sl [data-open],.sl [data-see],.sl [data-s]{flex:1;text-align:left}.sl b{font:700 20px/1.25 "Times New Roman",Times,serif}#qsets .sl button>span{display:block;font-size:15px;opacity:.75}.sl em{font-style:normal;color:var(--soft);min-width:1.6em;text-align:right}.sl .grip{cursor:grab;touch-action:none;font-size:22px;padding:4px 14px}.sl .drag{outline:3px solid var(--hot)}.sl .brk>span{flex:1;font-style:italic;color:var(--soft)}
+#qr{position:fixed;inset:0 auto 0 0;width:380px;background:#1a1033;color:#f7f4ff;display:flex;flex-direction:column;z-index:3;border-right:2px solid #000}#qr[hidden]{display:none}#qr>div{display:flex;align-items:center;gap:6px;padding:4px 6px 4px 14px}#qr b{margin-right:auto;font-weight:500}#qr>div button{background:#3d2b70}#qr iframe{flex:1;width:100%;border:0;background:#1a1033}#qrsay{margin:0;padding:14px}#qrsay:empty{display:none}
+body.side[data-app=read]{padding-left:380px}.side #toast{left:calc(50% + 190px);max-width:calc(100vw - 420px)}
+[data-app=read] #qq:not([hidden]){display:block}body:not([data-app=read]) :is(#qq,#qr){display:none!important}
+#qhave,#qfound{list-style:none;margin:0;padding:0}#qhave li:not(.row){display:flex;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:8px 0}#qhave .row{margin:0 0 10px}#qdname{flex:1 1 200px;width:auto}#qfound button{margin:4px 0}
+fieldset{border:0;margin:0 0 8px;padding:0}legend{font-weight:600;padding:8px 0 2px}fieldset label,.ck{display:flex;gap:10px;align-items:center;min-height:40px}input[type=radio],input[type=checkbox]{width:20px;height:20px;accent-color:#9c1427;flex:none}#svnote{font-size:15px;color:var(--soft);min-height:3em}#svs{align-self:center}
+header{background:var(--lacq);color:var(--ivory);padding:12px max(16px,3vw) 4px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+h1{font:400 clamp(25px,5vw,36px)/1.05 "Bowlby One",Impact,sans-serif;margin:0 auto 0 0}
+#bar{position:sticky;top:0;z-index:5;background:var(--lacq);color:var(--ivory);padding:8px max(16px,3vw) 12px;box-shadow:0 5px 0 #0004}
+#tools{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+#tools button{padding:8px 4px;font-weight:600}
+#panel{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
+#hint p{margin:10px 0 0;font-size:15px;color:#e6dbd3}
+#panel .gap{width:10px}
+main{padding:22px max(16px,3vw) 90px}
+.sheet{background:var(--paper);max-width:860px;margin:auto;padding:clamp(18px,4vw,46px);box-shadow:0 10px 0 #0003;position:relative}
+#fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:end;gap:10px;margin:0 0 24px;padding:0 0 18px;border-bottom:1px solid var(--line)}
+#fields label:nth-child(-n+2){grid-column:span 2}
+#fields label,.lab{font-size:14px;color:var(--soft)}
+#fields input,.box{display:block;width:100%;min-height:44px;border:1px solid var(--line);border-radius:6px;background:transparent;padding:6px 10px;color:var(--ink);font-size:16px}
+#head{text-align:center;font-family:"Times New Roman",Tinos,Times,serif;font-weight:700;margin-bottom:1.2em}
+#head b{display:block;font-size:26px;line-height:1.15}#head span{display:block;font-size:17px}
+#song{font:700 var(--fs,19px)/1.55 "Times New Roman",Tinos,Times,serif;outline-offset:8px}
+.k{margin:0 0 1.25em;position:relative}
+.k>.lb{font:600 14px/1.5 "Work Sans",sans-serif;color:var(--soft);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lb button{min-height:32px;padding:3px 10px;font-size:14px;background:transparent;color:var(--soft);border:1px solid var(--line)}
+.lb button:hover{background:var(--hot);color:#111}
+.lb .nm{border:0;padding-left:0;font-weight:600}
+.k.on{outline:3px solid var(--hot);outline-offset:6px}
+.k.chorus,.k.tag{padding-left:2em}.k.pre{padding-left:1em}.k.bridge{font-style:italic;padding-left:1em}
+.cm,.wd.cm{font-weight:400;font-style:italic;font-size:.92em}.wd.cm{border:1px dashed var(--soft);border-radius:5px;padding:6px 10px;margin:4px 0}
+.k.tab .ln,.gt{font:400 14px/1.25 ui-monospace,Consolas,"Courier New",monospace;white-space:pre;overflow-x:auto}
+.gt{margin:.4em 0 .1em;color:var(--chord)}
+.ln{position:relative;white-space:pre-wrap;min-height:1.55em;overflow-wrap:anywhere}
+.k.tab .ln{min-height:1.25em}
+.w{display:inline-block;white-space:pre}
+.ln i{font-style:inherit;position:relative}
+.ln i.d{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-skip-ink:none}
+.phrase #song,.chord #song{--fs:22px;line-height:1.85;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.phrase .ln{cursor:pointer}.chord .ln{cursor:text}
+.phrase .ln i.d{background:var(--hot);color:#111;text-decoration:none;border-radius:2px;box-shadow:0 0 0 2px var(--hot)}
+.phrase .ln i.cur{outline:2px dashed var(--chord);outline-offset:2px}
+.chord .ln i.cur::before{content:"";position:absolute;left:-1px;top:-.08em;width:3px;height:1.25em;background:var(--chord);animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+sup,.mk{font:700 .62em/1 "Times New Roman",Tinos,Times,serif;vertical-align:.62em;color:var(--chord);white-space:nowrap;font-style:normal}
+sup.e{color:var(--soft)}
+.mk{height:26px;padding:0 3px;border:1px solid var(--chord);border-radius:4px;background:var(--paper);font-size:15px;margin:0 1px;user-select:text;-webkit-user-select:text}
+.mk.e{background:var(--hot);color:#111}
+.mk:focus{outline:3px solid var(--hot);outline-offset:0}
+@media(pointer:coarse){.mk{font-size:16px;height:30px}}
+.bx{display:inline-block;white-space:nowrap;vertical-align:.12em;line-height:1;color:var(--chord);font-style:normal;margin-right:2px}.bx svg{width:44px;height:auto;vertical-align:bottom;margin-left:-3px}.bx sup{font-size:.62em;vertical-align:1.6em}
+.wd{display:block;width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;padding:4px 0;font:inherit}
+#song::selection,#song ::selection{background:var(--hot);color:#111}
+.empty{font:400 16px/1.5 "Work Sans",sans-serif;color:var(--soft)}
+dialog{border:0;border-radius:10px;background:var(--paper);color:var(--ink);width:min(760px,calc(100vw - 24px));max-height:88vh;padding:22px}
+dialog::backdrop{background:#000a}
+dialog h2{margin:0 0 6px;font:400 24px/1.1 "Bowlby One",Impact,sans-serif}
+dialog p{margin:4px 0 12px}
+textarea{display:block;width:100%;height:46vh;border:1px solid var(--line);border-radius:6px;background:transparent;padding:12px;font:16px/1.45 "Times New Roman",Times,serif;resize:vertical}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.save{background:var(--hot);color:#141011;font-weight:600}.save:hover{background:#fff}
+.go{background:var(--felt)}.go:hover{background:#c01c33}
+.ex{font:700 20px/1.6 "Times New Roman",Times,serif;border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:0 0 14px}.ex small{display:block;font:600 14px "Work Sans",sans-serif;color:var(--soft)}.ex em{font-weight:400}.ex mark{background:var(--hot);color:#111}.ex u{text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-skip-ink:none}
+dialog h3{margin:22px 0 2px;font-size:18px;font-weight:600}
+#list{list-style:none;margin:12px 0 0;padding:0}
+#list li{display:flex;padding:4px 0;gap:8px;border-top:1px solid var(--line);align-items:center}
+#list li button:first-child{flex:1;text-align:left;background:transparent;color:var(--ink)}
+#list li button:first-child:hover{background:var(--hot);color:#111}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--lacq);color:var(--ivory);padding:12px 18px;border-radius:8px;z-index:9;max-width:92vw;border:1px solid #6a5a5b}
+#saved{font-size:14px;color:#cfc2bb;flex:1 1 100%;margin:0}
+#pop{position:absolute;z-index:4;width:min(560px,calc(100% - 12px));max-height:350px;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px;padding:8px;background:var(--lacq);border-radius:10px;box-shadow:0 8px 24px #0008}
+#pop button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;background:var(--ivory);color:#141011}
+#pop button:hover,#pop [aria-selected=true]{background:var(--hot)}
+#pop b{font:700 18px/1.2 "Times New Roman",Times,serif}#pop small{font-size:13px;font-weight:400}
+#pop pre,#bprev pre{font:13px/1.15 ui-monospace,Consolas,"Courier New",monospace;margin:0;overflow-x:auto;max-width:100%}
+#pop button:has(pre){grid-column:span 2}#pop .own{justify-content:center;background:#3a3132;color:var(--ivory)}#pop .own:hover,#pop .own[aria-selected=true]{background:var(--hot);color:#111}
+.dg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:1em}.dg figure{margin:0;text-align:center}.dg figcaption{font-size:16px;line-height:1.2}
+#neckbox{overflow-x:auto;margin:12px 0}#neck{border-collapse:collapse}#neck th{font-size:13px;font-weight:500;color:var(--soft);padding:2px 6px}#neck td{padding:0;border-right:2px solid var(--soft)}
+#neck td:nth-child(2){border-right-width:6px}#neck .s{position:sticky;left:0;background:var(--paper);z-index:1}
+#neck td button{min-width:48px;min-height:40px;padding:0;border-radius:0;background:linear-gradient(var(--line),var(--line)) center/100% 2px no-repeat;color:var(--soft);font-size:14px}#neck td button:hover{background-color:var(--line)}
+#neck td button[aria-pressed=true]{background:var(--felt);color:#fff;border-radius:20px;font-weight:600}
+#bout{display:flex;gap:14px;align-items:center;min-height:90px}#bnotes{flex:1 1 200px;width:auto}#bmine{align-items:center}
+@media(max-width:600px){#qtabs{flex-basis:100%}#qbar{gap:4px}#qctl{width:100%}
+ #tools{grid-template-columns:repeat(6,minmax(0,1fr))}#tools button{grid-column:span 2;font-size:15px}#tools button:nth-child(n+4){grid-column:span 3}
+ #fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #panel button{padding:8px 11px;font-size:15px}#panel{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}#panel button{flex:none}#hint p{font-size:14px;line-height:1.35}
+}
+@media(prefers-reduced-motion:reduce){.chord .ln i.cur::before{animation:none}}
+</style>
+<style>.online{display:none!important}</style>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#141011">
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js")</script>
+</head>
+<body>
+<header>
+  <div id="who"><h1><button id="brand" aria-haspopup="true" aria-expanded="false" aria-controls="apps">Chartinator <svg width="14" height="9" viewBox="0 0 14 9" aria-hidden="true"><path d="M1 1l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></button></h1>
+  <nav id="apps" aria-label="Switch app" hidden><a href="#" data-app="chart"><b>Chartinator</b>Make and edit charts</a><a href="#qlyrics" data-app="read"><b>QLyrics</b>Read them on the job</a></nav></div>
+  <button id="qq" aria-pressed="false" hidden>QRequest</button>
+  <button id="pdf" class="save mk1">Save as PDF</button>
+  <button id="more" class="mk1">More formats</button>
+  <button id="new" class="mk1">Paste lyrics</button>
+  <button id="mine" class="mk1">My charts</button>
+  <button id="help" class="mk1">Help</button>
+  <button id="undo" class="mk1" aria-label="Undo">Undo</button>
+  <button id="redo" class="mk1" aria-label="Redo">Redo</button>
+  <p id="saved" role="status"></p>
+</header>
+<div id="bar">
+  <nav id="tools" aria-label="Tools">
+    <button data-t="form">Forminator</button><button data-t="phrase">Phrasinator</button><button data-t="chord">Chordinator</button><button data-t="words">Fix words</button><button data-t="done">Finished chart</button>
+  </nav>
+  <div id="hint"></div>
+  <div id="panel"></div>
+</div>
+<main><div class="sheet"><div id="fields"></div><div id="head"></div><div id="song"></div><div id="pop" role="listbox" aria-label="Chord choices" hidden></div></div></main>
+<aside id="qr" aria-label="QRequest" hidden><div><b>QRequest</b><button id="qrre">Reload</button><button id="qrx" aria-label="Close QRequest">×</button></div><p id="qrsay" role="status"></p></aside>
+<section id="reader" aria-label="QLyrics">
+  <div id="qbar"><div id="qtabs"></div><div id="qctl"><button id="qaddto">+ Set</button><button id="qedit" class="onlychart">Edit</button><button id="qchords" class="onlychart">Chords</button><button id="qdn" class="onlychart" aria-label="Key down a half step">Key −</button><button id="qup" class="onlychart" aria-label="Key up a half step">Key +</button><button id="qfit">Whole page</button><button id="qless" aria-label="Smaller">A−</button><button id="qmore" aria-label="Bigger">A+</button><button id="qnight">Night</button><button id="qfull">Full screen</button></div></div>
+  <div id="qset" hidden><b id="qsnow"></b><button id="qnext" class="save"></button><button id="qend">End set</button></div>
+  <div id="qhome"><div id="qsongs"><div id="qtop"><input id="qfind" type="search" autocomplete="off" placeholder="Search title, artist, year or 70s" aria-label="Search songs"><select id="qsrc" aria-label="Show songs from"></select><select id="qsort" aria-label="Sort by"><option value="title">By title</option><option value="artist">By artist</option><option value="year">By year</option></select><button id="qadd" class="save">Add songs</button></div><div id="qaz"></div><p id="qcount"></p><ul id="qlist"></ul></div><div id="qsets" hidden></div></div>
+  <div id="qpanes"></div>
+</section>
+<dialog id="dump"><h2>Paste lyrics</h2><p>Dump in anything: plain words, a lyrics page, or a chart with chords already on it. Chords that are already there are kept.</p>
+<textarea id="dumptext" aria-label="Lyrics"></textarea><div class="row"><button class="go" id="dumpgo">Make a new chart</button><button data-x>Cancel</button></div></dialog>
+<dialog id="lib"><h2>My charts</h2><input class="box" id="find" placeholder="Search title or artist" aria-label="Search charts"><ul id="list"></ul><div class="row"><button class="go" id="allsave">Save my whole collection</button><button id="addcharts">Add chart files</button><button data-x>Close</button></div><input type="file" id="chartfiles" multiple hidden accept=".txt,.chordpro,.cho,.crd,.pro,.zip"></dialog>
+<dialog id="make"><h2>Build your own guitar tab</h2><p>Each spot on the neck shows the note it plays. Tap spots to build guitar tab for a chord. To build a run of notes, add steps.</p>
+<label class="lab">Name<input class="box" id="bname" maxlength="24" autocomplete="off" placeholder="Walk up"></label>
+<div class="row" id="steps"></div><div id="neckbox"><table id="neck"></table></div>
+<div id="bout"><div id="bprev"></div><p id="btype" class="lab"></p></div>
+<div class="row"><input class="box" id="bnotes" autocomplete="off" placeholder="Or type notes: G A Bb B" aria-label="Note names"><button id="bfill">Turn into a run</button></div>
+<div class="row" id="bmine"></div><div class="row"><button class="go" id="bsave">Save and use it here</button><button data-x>Cancel</button></div></dialog>
+<dialog id="guide"><h2>How to make a chart</h2><p>The example is “Amazing Grace” (words by John Newton, 1779, public domain). Practice on it as much as you like.</p>
+<div class="row"><button class="go" id="tryit">Practice with plain lyrics</button><button id="seeit">Show the finished chart</button><button id="green">Show Greensleeves, with a chorus</button></div>
+<h3>Paste lyrics</h3><p>Press <b>Paste lyrics</b>, dump the words in, and press Make a new chart. If the text already has chords, they come along.</p>
+<h3>Forminator: say what each part is</h3><p>Highlight “Amazing Grace” and click <b>Title</b>. It moves to the top of the chart. Highlight the first four lines and click <b>Verse</b>. They become their own section. Fill in release year, tempo, recorded key(s) and favorite key in the boxes.</p><p>For an instruction, click a line, click <b>Type a comment</b>, and type something like Repeat Chorus.</p>
+<div class="ex"><small>Verse 1</small>Amazing grace, how sweet the sound<br><em>Repeat verse 1 to end</em></div>
+<h3>Phrasinator: mark the downbeats</h3><p>Click the letter where each downbeat lands. It turns yellow here and is underlined everywhere else. Click it again to clear it.</p>
+<div class="ex">A<mark>m</mark>azing <mark>g</mark>race, how <mark>s</mark>weet the <mark>s</mark>ound<br>A<u>m</u>azing <u>g</u>race, how <u>s</u>weet the <u>s</u>ound</div>
+<h3>Chordinator: add chords and guitar tab</h3><p>Chords sit small and raised in the same line as the words, so there’s never a separate chord line to keep lined up. If you paste a chart with chords on their own line above the words, they’re moved into the words for you. Click at the flashing cursor everywhere a chord goes. Then press <b>Tab</b> and type. When you type G, the choices appear: G, Gm, G7 and more, each with its notes and guitar tab. Click one, or use the down arrow and Enter. Tab moves to the next marker.</p>
+<div class="ex"><sup>G</sup>Amazing grace, how <sup>C</sup>sweet the <sup>G</sup>sound</div>
+<p>Finished one verse? Click <b>Copy chords to every verse</b>, then nudge any that landed wrong with ◂ and ▸.</p>
+<h3>Guitar tab</h3><p>Guitar tab is the little guitar neck with lines and dots. The up-and-down lines are the six strings, and the dots show where the fingers go. An <b>o</b> means play that string open, and an <b>×</b> means skip it.</p>
+<p>Click a chord and press <b>Put guitar tab here</b> to set it small and raised in the same line, right beside the chord, or press <b>Guitar tab at every chord</b>. The finished chart can also line up all of it at the top. If you don’t add any, the chart has chord names only.</p>
+<p>For your own, choose <b>Build your own guitar tab</b>. The neck shows the note at every spot. Tap the spots, name it, and it’s in My tabs for every chart.</p>
+<h3>Runs of notes</h3><p>For a walk-up or a lick, type the notes with spaces, like <b>G A Bb B</b>. They show on the chart as note names. For a guitar player, press <b>Put guitar tab here</b> and it’s also written out on six lines, with numbers for the frets. For a certain octave, add its number, like G3.</p>
+<h3>Save it as a PDF</h3><p>Press the yellow <b>Save as PDF</b> button at the top of any screen (or Ctrl+S). The PDF goes to your own computer, named with the title, artist and year, ready to print or put on a tablet. In My charts, every song has its own PDF button.</p>
+<p><b>More formats</b> saves Word, plain text or a chart file, for one song or your whole collection in a zip.</p>
+<h3>Finished chart</h3><p>Turn chords, guitar tab and downbeats on or off, and change the key. The chart file is plain ChordPro text, which other chord apps can read.</p>
+<h3>Set lists</h3><p>In QLyrics, press <b>Set lists</b> and name one. Type a song, press Enter, and type the next. Drag ≡ to change the order. Press <b>Start set</b> to play it: swipe, use the arrows, or keep pressing the pedal, and the next song comes up when you reach the bottom. If someone makes a request, open that song like any other, then press <b>Back to the set</b>.</p>
+<div class="besideqr" hidden><h3>QRequest beside your chart</h3><p>With a tablet or computer screen on its side, press <b>QRequest</b> at the top of QLyrics. Your stage screen opens at phone size on the left. Sign in there once. Tap a request, and its chart opens on the right. If you have no chart for it, QLyrics shows the closest songs. QRequest needs the internet, but your charts don’t.</p></div>
+<h3>QLyrics: read on the job</h3><p>Click the name <b>Chartinator</b> at the top and choose <b>QLyrics</b>. Press <b>Add songs</b> to bring in a folder<span class="online"> or link Google Drive</span>. Your charts are already there.</p><p>Search by title, artist, year or decade, like <b>joel 70s</b>. Small typos are fine. Each song opens in its own tab. Swipe or use the left and right arrows to switch, and Page Up and Page Down (or a page-turner pedal) to scroll.</p>
+<div class="row"><button data-x>Close</button></div></dialog>
+<dialog id="addset"><h2 id="addt"></h2><ul id="addl" class="sl"></ul><form id="addnew" class="row"><input class="box" id="addname" autocomplete="off" placeholder="Or name a new set list" aria-label="New set list name"><button class="go">Make it</button></form><div class="row"><button data-x>Cancel</button></div></dialog>
+<dialog id="savebox"><h2>Save as</h2>
+<fieldset><legend>What</legend><label><input type="radio" name="svw" id="sv-one" value="one" checked> This chart</label><label><input type="radio" name="svw" id="sv-all" value="all"> My whole collection, <span id="svn"></span> in one zip file</label></fieldset>
+<fieldset><legend>Format</legend><label><input type="radio" name="svf" id="sv-pdf" value="pdf" checked> PDF</label><label><input type="radio" name="svf" id="sv-docx" value="docx"> Word</label><label><input type="radio" name="svf" id="sv-txt" value="txt"> Plain text</label><label><input type="radio" name="svf" id="sv-cho" value="cho"> Chart file</label></fieldset>
+<p id="svnote"></p><label class="ck"><input type="checkbox" id="sv-ch"> Include chords</label>
+<div class="row"><button class="go" id="svgo">Save</button><button data-x>Cancel</button><span id="svs" role="status"></span></div></dialog>
+<dialog id="src"><h2>Where your songs come from</h2><ul id="qhave"></ul>
+<h3>This device</h3><p>Pick a folder of PDFs, pictures or chart files. QLyrics keeps its own copy in this browser, so they open fast. A Google Drive or Dropbox folder that’s synced to your computer works here too.</p>
+<div class="row"><button class="go" id="qpick">Pick a folder</button><button id="qpickf">Pick files</button></div><input type="file" id="qdir" webkitdirectory multiple hidden><input type="file" id="qfiles" multiple hidden>
+<h3 class="online">Google Drive</h3><p class="online">Type the name of your lyrics folder. Everything inside it is listed, subfolders too.</p>
+<form id="qdrive" class="row online"><input class="box" id="qdname" autocomplete="off" placeholder="Lyrics" aria-label="Google Drive folder name"><button>Find folder</button></form><ul id="qfound"></ul>
+<h3>Dropbox</h3><p>On a computer, use Pick a folder and choose your Dropbox folder. On an iPad, use Pick files and choose Dropbox in the Files screen.</p>
+<p id="qnote" role="status"></p><div class="row"><button data-x>Done</button></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="local.js"></script>
+<script src="core.js"></script>
+<script src="shapes.js"></script>
+<script src="search.js"></script>
+<script src="export.js"></script>
+<script src="app.js"></script>
+<script src="reader.js"></script>
+<script src="backup.js"></script>
+<script src="shop.js"></script>
+</body>
+</html>

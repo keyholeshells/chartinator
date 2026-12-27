@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Get the Chartinator</title>
+<meta name="description" content="Turn lyrics into one-line chord charts and play from them, with no internet. Ten charts free, then $49 once.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../icon-192.png">
+<style>
+@font-face{font-family:"Bowlby One";src:url(bowlby.woff2) format("woff2");font-display:swap}
+:root{--felt:#9c1427;--ink:#141011;--ivory:#fffdf6;--hot:#ffe14d;--line:#ddd3cf}
+*{box-sizing:border-box}
+body{margin:0;background:var(--felt);color:var(--ink);font:18px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:var(--ink);color:var(--ivory);padding:36px max(20px,calc(50vw - 400px)) 32px}
+h1{font:400 clamp(34px,8vw,60px)/1.05 "Bowlby One",Impact,sans-serif;margin:0 0 12px}
+header p{margin:0;max-width:36em;font-size:20px}
+main{max-width:840px;margin:0 auto;padding:24px 20px 56px}
+section,details{background:var(--ivory);border-radius:10px;padding:22px 24px;margin:0 0 16px}
+h2{font-size:26px;line-height:1.2;margin:0 0 8px}h3{font-size:19px;margin:22px 0 4px}
+ol{padding-left:1.4em;margin:12px 0}li{margin:0 0 12px;padding-left:4px}ul{padding-left:1.2em}ul li{margin:0 0 6px}
+summary{cursor:pointer;font-weight:700;font-size:20px;min-height:32px}
+.go{display:inline-flex;align-items:center;min-height:56px;padding:10px 24px;border-radius:9px;background:var(--ink);color:var(--ivory);font-weight:700;font-size:20px;text-decoration:none}
+.go:hover{background:#3a3132}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+nav button{flex:1 1 150px;min-height:56px;border:0;border-radius:9px;background:var(--ink);color:var(--ivory);font:700 18px/1.2 inherit;font-family:inherit;cursor:pointer}
+nav [aria-pressed=true]{background:var(--hot);color:var(--ink)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}section :focus-visible{outline-color:var(--felt)}
+.ck{display:flex;gap:12px;align-items:flex-start;margin:18px 0;font-weight:600}.ck input{width:26px;height:26px;flex:none;margin:1px 0 0;accent-color:var(--felt)}
+.off{opacity:.45;pointer-events:none}a{color:#7d0f1f}.go,.go:visited{color:var(--ivory)}
+.note{border-left:0;background:#f3ebdf;border-radius:8px;padding:12px 16px;margin:14px 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><h1>The Chartinator</h1><p>Paste in lyrics, drop in your chords, and play from the page. One line to read, your key, your set lists. It all works with no internet. Your first 10 charts are free. After that it’s $49 once, and it’s free if you bought a Keyhole piano shell.</p></header>
+<main>
+<nav aria-label="Your device"><button data-d="android">Android phone or tablet</button><button data-d="windows">Windows computer</button><button data-d="apple">iPad or iPhone</button></nav>
+
+<section id="android"><h2>Put it on your Android phone or tablet</h2>
+<p>The app comes straight from us instead of the Play Store, so Android asks you to allow it first. You do that once. <b>Read these steps before you download</b>, because the warnings look scarier than they are.</p>
+<ol>
+<li><b>Download.</b> Open this page on the phone or tablet itself and press the button below. If Chrome says the file might be harmful, choose <b>Download anyway</b>.</li>
+<li><b>Open the file.</b> Press <b>Open</b> when it finishes. You can also find <b>Chartinator.apk</b> in the Files or My Files app, under Downloads.</li>
+<li><b>Allow it.</b> Android says it can’t install unknown apps from Chrome. Press <b>Settings</b>, turn on <b>Allow from this source</b>, then go back.</li>
+<li><b>Install.</b> Press <b>Install</b>. If Google Play Protect offers to scan the app, let it scan. If it says it doesn’t know the developer, open <b>More details</b> and choose <b>Install anyway</b>.</li>
+<li><b>Turn that permission back off.</b> Go to Settings, search for <b>Install unknown apps</b>, choose Chrome, and turn it off. The Chartinator keeps working.</li>
+</ol>
+<label class="ck"><input type="checkbox" id="read"> I’ve read the steps</label>
+<p><a class="go off" id="apk" download aria-disabled="true">Download for Android</a></p>
+<div class="note" id="now" hidden><b>It’s downloading.</b> Keep this page open and carry on from step 2.</div>
+<h3>If it won’t install</h3>
+<ul>
+<li><b>Samsung says Auto Blocker stopped it:</b> go to Settings, then Security and privacy, then Auto Blocker, and turn it off. Install the app, then turn Auto Blocker back on.</li>
+<li><b>You use another browser:</b> allow that browser in step 3 instead of Chrome.</li>
+<li><b>It’s a work or school device:</b> whoever manages it may block apps like this.</li>
+<li><b>“App not installed”:</b> it needs Android 8 or newer and some free space.</li>
+</ul>
+<p>Only install the Chartinator from this page. If someone sends you a copy, don’t open it.</p>
+<h3>Getting a newer version later</h3><p>Come back here, download it again and install it over the one you have. Your charts stay. Don’t remove the old one first without backing up, because that erases them.</p></section>
+
+<section id="windows"><h2>Use it on a Windows computer</h2>
+<ol>
+<li><b>Download</b> the file with the button below.</li>
+<li><b>Move it</b> from Downloads to where you want to keep it, like your Desktop.</li>
+<li><b>Double-click it.</b> It opens in your browser and works with no internet. If Windows asks what to open it with, choose Chrome or Edge.</li>
+</ol>
+<p><a class="go" id="win" download>Download for Windows</a></p>
+<p>Always open it in the same browser from the same place. That’s where your charts are kept. Press <b>Back up</b> now and then to keep a copy.</p></section>
+
+<section id="apple"><h2>Put it on your iPad or iPhone</h2>
+<ol>
+<li>Open this page in <b>Safari</b>, then press the button below to open the Chartinator.</li>
+<li>Press Safari’s <b>Share</b> button (the square with an arrow).</li>
+<li>Choose <b>Add to Home Screen</b>, then <b>Add</b>.</li>
+<li>Open it once from its new picture on your Home Screen while you’re online. After that it works with no internet.</li>
+</ol>
+<p><a class="go" href="../">Open the Chartinator</a></p>
+<p>You need a fairly recent iPad or iPhone. Very old ones can’t run it.</p></section>
+
+<section><h2>Your work is yours to keep</h2><p>Press <b>Back up</b> in the app any time. It downloads every chart you’ve made as plain text files that open on any phone or computer, with or without the Chartinator. The same file brings your charts and set lists back on a new device. You can also save any chart as a PDF or a Word file.</p><p>The app doesn’t need us to keep running. Your charts are on your device, and once you’ve unlocked it, it never has to check with us again.</p></section>
+
+<section><h2>Buying it</h2><p>Try it first. When you’ve made 10 charts, <a href="https://www.keyholeshells.com/marketplace?filter=accessories&amp;q=chartinator">buy it at keyholeshells.com</a> for $49 once. Then press <b>Unlock</b> in the app and type the email and order number from your receipt. Bought a Keyhole piano shell? Type that order’s email and number, and it’s free.</p></section>
+</main>
+<script>
+const $ = i => document.getElementById(i), ua = navigator.userAgent, apple = /iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+const pick = d => { for (const x of ['android', 'windows', 'apple']) $(x).hidden = x !== d; document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-pressed', b.dataset.d === d)); };
+document.querySelector('nav').onclick = e => { if (e.target.dataset.d) pick(e.target.dataset.d); };
+pick(/Android/.test(ua) ? 'android' : apple ? 'apple' : location.hash === '#android' ? 'android' : 'windows'); if (['#android', '#windows', '#apple'].includes(location.hash)) pick(location.hash.slice(1));
+// The Android button works once the steps are ticked as read, so nobody gets the file without them.
+$('read').checked = false; $('read').onchange = () => { const a = $('apk'), on = $('read').checked; a.classList.toggle('off', !on); a.setAttribute('aria-disabled', !on); on ? a.href = 'Chartinator.apk' : a.removeAttribute('href'); };
+$('apk').onclick = () => { if ($('apk').href) $('now').hidden = false; };
+$('win').href = 'Chartinator.html';
+</script>
+</body>
+</html>
